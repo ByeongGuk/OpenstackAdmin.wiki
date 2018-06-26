@@ -79,7 +79,7 @@ vi /etc/hosts
 192.168.0.11	compute compute.example.com (추가)
 
 5) controller power off 후 clone 복제. 
-
+sync;poweroff (POwer off)
 hostname compute 변경(hostnamectl set-hostname compute)
 vi /etc/sysconfig/network-scripts/ifcfg-ens33 IP변경 (172.25.0.11)
 vi /etc/sysconfig/network-scripts/ifcfg-ens34 IP변경 (192.168.0.11)
