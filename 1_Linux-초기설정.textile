@@ -7,8 +7,9 @@ su- 를 통해 Controller로 변경 됐는지 확인
 
 1) SELinux Permissive 모드 전환
 ① sestatus
+sestatus
 setenforce 0
-
+sestatus (Current Mode : Permissive 로 변경됐는지 확인.)
 ② vi /etc/sysconfig/selinux
 vi /etc/sysconfig/selinux
 SELINUX=disabled (변경)
@@ -22,18 +23,18 @@ systemctl disable NetworkManager
 
 3) interface 정보 수정
 ① cd /etc/sysconfig/network-scripts/
-
+cd /etc/sysconfig/network-scripts/
 vi ifcfg-ens33
 
 TYPE=Ethernet
 BOOTPROTO=static (또는 none으로 수정)
 NAME=ens33
 DEVICE=ens33
-ONBOOT=yes
-IPADDR=172.25.0.10
-NETMASK=255.255.255.0
-GATEWAY=172.25.0.2
-DNS1=8.8.8.8
+ONBOOT=yes (번경)
+IPADDR=172.25.0.10 (추가)
+NETMASK=255.255.255.0 (추가)
+GATEWAY=172.25.0.2 (추가)
+DNS1=8.8.8.8 (추가)
 
 vi ifcfg-ens34
 
@@ -41,9 +42,9 @@ TYPE=Ethernet
 BOOTPROTO=static
 NAME=ens34
 DEVICE=ens34
-ONBOOT=yes (재시작하면 적용 되도록)
-IPADDR=192.168.0.10
-NETMASK=255.255.255.0
+ONBOOT=yes (변경/ 재시작하면 적용 되도록 하기 위해서 yes)
+IPADDR=192.168.0.10 (추가)
+NETMASK=255.255.255.0 (추가)
 
 systemctl restart network (시스템 적용을 위해서 재시작) 
 
