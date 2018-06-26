@@ -92,6 +92,7 @@ https://docs.openstack.org/image-guide/obtain-images.html 접속(구글에서 ge
 14) 이미지 생성
 openstack image create --file=/root/CentOS-7-x86_64-GenericCloud.qcow2 --disk-format qcow2 --unprotected centos_img
 openstack image create --file=/root/cirros-0.4.0-x86_64-disk.img --disk-format qcow2 --unprotected cirros_img
+openstack image list(centos_img,cirros_img 이미지 파일 생성되었는지 확인)
 
 16) 보안 그룹 생성 및 규칙 생성(sec1에 3개의 규칙 추가)
 openstack security group create sec1
@@ -105,7 +106,7 @@ openstack server create --image centos_img --flavor m1.myflavor --security-group
 openstack server create --image cirros_img --flavor m1.myflavor --security-group sec1 --key-name key1 --nic net-id=프라이빗 네트워크 ID  cirros_instance
 
 *인스턴스 확인
-openstack server list
+openstack server list (centos_instance,cirros_instance 인스턴스 파일 생성됐는지 확인)
 
 18)플로팅 IP에 CentOS,cirros 붙여주기.
 openstack floating ip list (Centos,Cirros 인스턴스에 붙여주기 위한 Floating ip를 찾기) 
@@ -117,7 +118,7 @@ openstack server list
 
 ls -l
 centos로 접속
-ssh -i key1.pem centos@172.25.0.100
+ssh -i key1.pem centos@172.25.0.xx
 sudo passwd(관리자 권한의 패스워드 설정)
 su - (관리자 권한 접속)
 yum install -y httpd(에러가 나올꺼임 Because, DNS가 이상하게 잡혀있음.)
@@ -129,7 +130,7 @@ systemctl restart httpd
 cat /etc/httpd/conf/httpd.conf|grep DocumentRoot
 vi /var/www/html/hi.html 에 접속해서 HI!!! 작성 (wq;)
 
-ssh -i key1.pem cirros@172.25.100 or 105(이렇게도 접속 가능)
+ssh -i key1.pem cirros@172.25.xx(시로스 접속 가능)
 rm /root/.ssh/known_hosts (만약에 기존의 키값을 지울때)
 cat /root/.ssh/known_hosts
 
