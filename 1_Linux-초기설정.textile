@@ -13,7 +13,7 @@ sestatus (Current Mode : Permissive 로 변경됐는지 확인.)
 ② vi /etc/sysconfig/selinux
 vi /etc/sysconfig/selinux
 SELINUX=disabled (변경)
-sestatus (SELINUX=disabled 변경됐는지 확인.)
+sestatus (Mode from configfile=disabled 변경됐는지 확인.)
 2) firewalld, NetworkManager 중지
 systemctl stop firewalld
 systemctl disable firewalld
