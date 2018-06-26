@@ -110,8 +110,8 @@ openstack server list (centos_instance,cirros_instance 인스턴스 파일 생�
 
 18)플로팅 IP에 CentOS,cirros 붙여주기.
 openstack floating ip list (Centos,Cirros 인스턴스에 붙여주기 위한 Floating ip를 찾기) 
-openstack server add floating ip centos_instance 172.25.0.xx(센트OS)
-openstack server add floating ip cirros_instance 172.25.0.xx(시로스)
+openstack server add floating ip centos_instance 172.25.0.xx(임의의 Floating Ip 센트OS 부여)
+openstack server add floating ip cirros_instance 172.25.0.xx(임의의 Floating Ip 시로스 부여)
 
 *인스턴스 확인
 openstack server list
