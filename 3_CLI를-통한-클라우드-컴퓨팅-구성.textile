@@ -102,8 +102,8 @@ openstack security group rule create --protocol icmp --ingress sec1
 
 17)인스턴스 설치 명령어
 Network 확인법 : Private 네트워크 확인(openstack network list)에서 Private ip를 net-id에 넣어주기(private)
-openstack server create --image centos_img --flavor m1.myflavor --security-group sec1 --key-name key1 --nic net-id=프라이빗 네트워크 아이디 centos_instance (인스턴스 생성)
-openstack server create --image cirros_img --flavor m1.myflavor --security-group sec1 --key-name key1 --nic net-id=프라이빗 네트워크 아이디  cirros_instance
+openstack server create --image centos_img --flavor m1.myflavor --security-group sec1 --key-name key1 --nic net-id=(프라이빗 네트워크 ID) centos_instance (centos 인스턴스 생성)
+openstack server create --image cirros_img --flavor m1.myflavor --security-group sec1 --key-name key1 --nic net-id=(프라이빗 네트워크 ID) cirros_instance (cirros 인스턴스 생성)
 
 *인스턴스 확인
 openstack server list (centos_instance,cirros_instance 인스턴스 파일 생성됐는지 확인)
@@ -130,7 +130,7 @@ openstack volume list(볼륨 리스트 확인)
 openstack server add volume centos_instance data-volume(서버에 볼륨 디스크를 붙여줌.)
 (nova volume-attach centos_server 4b0e4343-4777-4cfa-a74c-5acab0422ddb /dev/vdb)
 
-20) snapshot (스냅샷 : 백업 역할?)
+20) snapshot (스냅샷 : 백업 역할)
 
 openstack volume list
 openstack volume snapshot list
@@ -240,19 +240,7 @@ mkfs.ext4 /dev/vdb1(포맷)
 mkdir /mnt/busan
 mount /dev/vdb1 /mnt/busan(마운트)
 vi /mnt/busan/hello
-
-openstack server remove volume centos_instance data-volume
-(nova volume-detach centos_server 4b0e4343-4777-4cfa-a74c-5acab0422ddb)
-
-openstack server add volume centos_instance data-volume
-
-lsblk
-df -h
-fdisk -l
-mkdir /mnt/busan
-mount /dev/vdb1 /mnt/busan
-vi /mnt/busan/hello ### 데이타 확인
-
+cat /mnt/busan/hello
 
 exit
 exit
@@ -260,12 +248,12 @@ exit
 cd /tmp
 swift download busan_container root/answers.txt(다운로드할때는 root앞에 /가 없애야함.)
 
-키페어 제거 방법
+23)키페어 제거 방법
 
 rm /root/.ssh/known_hosts (만약에 기존의 키값을 지울때)
 cat /root/.ssh/known_hosts
 
-센토스 인스턴스 접속 및 HTTP 설정
+24)센토스 인스턴스 접속 및 HTTP 설정
 
 ls -l
 centos로 접속
@@ -280,3 +268,10 @@ systemctl restart httpd
 
 cat /etc/httpd/conf/httpd.conf|grep DocumentRoot
 vi /var/www/html/hi.html 에 접속해서 HI!!! 작성 (wq;)
+
+25)인스턴스에 볼륨 Add 및 Remove 방법
+
+openstack server remove volume centos_instance data-volume
+(nova volume-detach centos_server 4b0e4343-4777-4cfa-a74c-5acab0422ddb)
+
+openstack server add volume centos_instance data-volume
