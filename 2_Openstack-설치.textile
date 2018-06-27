@@ -25,7 +25,7 @@ CONFIG_NEUTRON_OVS_TUNNEL_IF=ens34 (변경)
 CONFIG_PROVISION_DEMO=n (변경)
 CONFIG_HORIZON_SSL=n (변경)
 
-packstack --answer-file /root/answers.txt (Openstack-Packstack 설치 설정값에 따라 업데이트)
+packstack --answer-file /root/answers.txt (Openstack-Packstack 설치 설정값에 따라 업데이트/Compute 실행하고,다음 명령어를 실행해야 함.)
 
 yum -y install openstack-utils (Openstack-Util 프로그램 설치)
 openstack-status
