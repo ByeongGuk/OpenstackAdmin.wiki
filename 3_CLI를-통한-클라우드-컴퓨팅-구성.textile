@@ -7,7 +7,7 @@ source keystonerc_admin(admin계정으로 접속)
 openstack project create project1
 
 2) 사용자 생성
-openstack user create --password openstack --project project1 user1 (패스워드:openstack/ 최초 프로젝트 : project1/ 사용자 이름:use1)
+openstack user create --password openstack --project project1 user1 (패스워드:openstack/ 최초 프로젝트 : project1/ 사용자 이름:user1)
 
 3) 역할 생성
 openstack role create project1_role
