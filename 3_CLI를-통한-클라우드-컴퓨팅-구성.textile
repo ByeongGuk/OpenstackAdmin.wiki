@@ -131,8 +131,6 @@ cat /etc/httpd/conf/httpd.conf|grep DocumentRoot
 vi /var/www/html/hi.html 에 접속해서 HI!!! 작성 (wq;)
 
 ssh -i key1.pem cirros@172.25.xx(시로스 접속 가능)
-rm /root/.ssh/known_hosts (만약에 기존의 키값을 지울때)
-cat /root/.ssh/known_hosts
 
  . ./keystonerc_user1 (User1으로 전환)
 
@@ -145,8 +143,25 @@ openstack volume list(볼륨 리스트 확인)
 openstack server add volume centos_instance data-volume(서버에 볼륨 디스크를 붙여줌.)
 (nova volume-attach centos_server 4b0e4343-4777-4cfa-a74c-5acab0422ddb /dev/vdb)
 
+20) snapshot (스냅샷 : 백업 역할?)
 
-20)파티션 생성
+openstack volume list
+openstack volume snapshot list
+openstack volume snapshot create --force --volume data-volume volume-snapshot
+openstack volume snapshot list
+
+21) SWIFT Container 생성(오브젝트 스토리지 생성)
+
+swift list
+openstack container create busan_container
+(openstack swift create container busan_container)
+swift upload busan_container /root/answers.txt (업로드)
+swift list busan_container (busan 컨테이너에 있는 리스트를 보여줌.)
+swift download busan_container root/answers.txt (다운로드)
+
+* 참고 사항
+
+22)파티션 생성
 ssh -i /root/key1.pem centos@172.25.0.XX(인스턴스 접속)
 
 *인스턴스 확인
@@ -254,23 +269,27 @@ vi /mnt/busan/hello ### 데이타 확인
 
 exit
 exit
- . ./keystonerc_user1(user1 으로 전환)
-
-21) snapshot (스냅샷 : 백업 역할?)
-
-openstack volume list
-openstack volume snapshot list
-openstack volume snapshot create --force --volume data-volume volume-snapshot
-openstack volume snapshot list
-
-22) SWIFT Container 생성(오브젝트 스토리지 생성)
-
-swift list
-openstack container create busan_container
-(openstack swift create container busan_container)
-swift upload busan_container /root/answers.txt (업로드)
-swift list busan_container (busan 컨테이너에 있는 리스트를 보여줌.)
-swift download busan_container root/answers.txt (다운로드)
 
 cd /tmp
 swift download busan_container root/answers.txt(다운로드할때는 root앞에 /가 없애야함.)
+
+키페어 제거 방법
+
+rm /root/.ssh/known_hosts (만약에 기존의 키값을 지울때)
+cat /root/.ssh/known_hosts
+
+센토스 인스턴스 접속 및 HTTP 설정
+
+ls -l
+centos로 접속
+ssh -i key1.pem centos@172.25.0.xx
+sudo passwd(관리자 권한의 패스워드 설정)
+su - (관리자 권한 접속)
+yum install -y httpd(에러가 나올꺼임 Because, DNS가 이상하게 잡혀있음.)
+vi /etc/resolv.conf(접속 해서 DNS(nameserver) 8.8.8.8로 수정)
+yum install -y httpd(Pass)
+systemctl enable httpd
+systemctl restart httpd
+
+cat /etc/httpd/conf/httpd.conf|grep DocumentRoot
+vi /var/www/html/hi.html 에 접속해서 HI!!! 작성 (wq;)
