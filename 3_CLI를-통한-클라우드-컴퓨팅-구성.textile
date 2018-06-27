@@ -67,7 +67,7 @@ openstack router show vRouter
 openstack subnet list
 
 * vRouter Ping 확인(openstack router list에서 ID 확인해서 qrouter-(ID 넣음) ping 172.25.0.2)
-ip netns exec qrouter-라우터ID ping 172.25.0.2
+ip netns exec qrouter-(라우터ID) ping 172.25.0.2
 openstack router show vRouter
 openstack router list (vRouter)
 
