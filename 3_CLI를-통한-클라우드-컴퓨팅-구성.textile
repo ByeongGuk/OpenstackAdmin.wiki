@@ -14,10 +14,11 @@ openstack role create project1_role
 
 4) 프로젝트에 사용자, 역할 할당
 openstack role add --project project1 --user user1 project1_role
-openstack role add --project project1 --user user1 _member_(member에 얖쪽 _붙여주기)
+openstack role add --project project1 --user user1 _member_(text파일 깨짐으로 인해 member에 얖쪽 _붙여주기)
 
 5) Public 네트워크 생성(외부 네트워크 생성)
 openstack network create --external --provider-network-type flat --provider-physical-network extnet public
+
 openstack subnet create --network public --no-dhcp --allocation-pool start=172.25.0.100,end=172.25.0.150 --subnet-range 172.25.0.0/24 --gateway=172.25.0.2 public_subnet
 
 6)플레이버 생성
