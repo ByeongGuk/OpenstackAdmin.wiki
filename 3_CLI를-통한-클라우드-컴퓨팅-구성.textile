@@ -102,8 +102,8 @@ openstack security group rule create --protocol icmp --ingress sec1
 
 17)인스턴스 설치 명령어
 Network 확인법 : Private 네트워크 확인(openstack network list)에서 Private ip를 net-id에 넣어주기(private)
-openstack server create --image centos_img --flavor m1.myflavor --security-group sec1 --key-name key1 --nic net-id=프라이빗 네트워크 ID centos_instance (인스턴스 생성)
-openstack server create --image cirros_img --flavor m1.myflavor --security-group sec1 --key-name key1 --nic net-id=프라이빗 네트워크 ID  cirros_instance
+openstack server create --image centos_img --flavor m1.myflavor --security-group sec1 --key-name key1 --nic net-id=프라이빗 네트워크 아이디 centos_instance (인스턴스 생성)
+openstack server create --image cirros_img --flavor m1.myflavor --security-group sec1 --key-name key1 --nic net-id=프라이빗 네트워크 아이디  cirros_instance
 
 *인스턴스 확인
 openstack server list (centos_instance,cirros_instance 인스턴스 파일 생성됐는지 확인)
@@ -112,26 +112,13 @@ openstack server list (centos_instance,cirros_instance 인스턴스 파일 생�
 openstack floating ip list (Centos,Cirros 인스턴스에 붙여주기 위한 Floating ip를 찾기) 
 openstack server add floating ip centos_instance 172.25.0.xx(임의의 Floating Ip 센트OS 부여)
 openstack server add floating ip cirros_instance 172.25.0.xx(임의의 Floating Ip 시로스 부여)
+*주의사항 : 플로팅 IP에 Centos,Cirros를 붙이고, 컴퓨터의 사정에 따라 약간 시간이 흐른후, ssh 접속가능) 
 
 *인스턴스 확인
 openstack server list
+ssh -i key1.pem cirros@172.25.xx(시로스 접속 가능한지 확인)
 
-ls -l
-centos로 접속
-ssh -i key1.pem centos@172.25.0.xx
-sudo passwd(관리자 권한의 패스워드 설정)
-su - (관리자 권한 접속)
-yum install -y httpd(에러가 나올꺼임 Because, DNS가 이상하게 잡혀있음.)
-vi /etc/resolv.conf(접속 해서 DNS(nameserver) 8.8.8.8로 수정)
-yum install -y httpd(Pass)
-systemctl enable httpd
-systemctl restart httpd
-
-cat /etc/httpd/conf/httpd.conf|grep DocumentRoot
-vi /var/www/html/hi.html 에 접속해서 HI!!! 작성 (wq;)
-
-ssh -i key1.pem cirros@172.25.xx(시로스 접속 가능)
-
+exit (exit를 통해 cirros와의 접속 끊고, User1으로 접속 가능)
  . ./keystonerc_user1 (User1으로 전환)
 
 19)볼륨 생성(빈 볼륨 & CentOS 볼륨)
