@@ -239,14 +239,11 @@ mkfs.ext4 /dev/vdb1(포맷)
 포맷하는 이유:linux에서 읽을수 있도록 파일 시스템을 읽을수 있도록 해주는 것.
 mkdir /mnt/busan
 mount /dev/vdb1 /mnt/busan(마운트)
-vi /mnt/busan/hello
-cat /mnt/busan/hello
+vi /mnt/busan/hello (Hello! 작성)
+cat /mnt/busan/hello (Hello! 확인해보기!!)
 
 exit
 exit
-
-cd /tmp
-swift download busan_container root/answers.txt(다운로드할때는 root앞에 /가 없애야함.)
 
 23)키페어 제거 방법
 
