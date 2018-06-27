@@ -85,7 +85,7 @@ openstack floating ip list (Floating IP 확인)
 12) CentOS7 Qcow2/ Cirros.img 파일 다운 받기
 https://docs.openstack.org/image-guide/obtain-images.html 접속(구글에서 getimage centos 검색해서 OpenStack Docs: Get images - OpenStack Documentation 접속)
 => CentOS7.qcow2 파일과 Cirros.imt 파일 다운받기
-
+*주의 사항 : 크롬으로만 Centos,Cirros 다운로드 가능
 
 13) sftp를 통해 qcow2/img 파일 업로드
 파일질라를 통해서 172.25.0.10(ID:root PW:kt010 Port=22(이유는 SFTP 같은 경우에는 22포트 사용)에 접속 후 디렉토리(root)에 qcow,img 파일 업로드
