@@ -154,10 +154,10 @@ ssh -i /root/key1.pem centos@172.25.0.XX(인스턴스 접속)
 *인스턴스 확인
 openstack server list
 
+su -
 lsblk
 fdisk -l
 df -h
-su -
 fdisk /dev/vdb (파티션)
 
 [root@centos-instance ~]# lsblk
