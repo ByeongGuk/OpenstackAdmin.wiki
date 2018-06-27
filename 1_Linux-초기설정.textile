@@ -39,7 +39,7 @@ DNS1=8.8.8.8 (추가)
 vi ifcfg-ens34
 
 TYPE=Ethernet
-BOOTPROTO=static
+BOOTPROTO=static (또는 none으로 수정)
 NAME=ens34
 DEVICE=ens34
 ONBOOT=yes (변경/ 재시작하면 적용 되도록 하기 위해서 yes)
