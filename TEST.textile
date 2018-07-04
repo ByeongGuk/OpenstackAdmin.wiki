@@ -1,15 +1,15 @@
 
 Openstack 구현 실습 과정 시나리오
-1.Openstack 설치 사항
--기본 패스워드 : gtopenstack
--NTP 서버 : kr.pool.ntp.org
--컴퓨트 호스트 : (두번째 서버 IP 지정)
--Keystone 패스워드 : gtopenstack
--외부 네트워크 이름 : extnet
--OVS 외부 네트워크 이름 : br-ex
--외부 브릿지와 연결할 인터페이스 : ens33
--터널 인터페이스 : ens34
--데모 미설치
+1. Openstack 설치 사항
+기본 패스워드 : gtopenstack
+NTP 서버 : kr.pool.ntp.org
+컴퓨트 호스트 : (두번째 서버 IP 지정)
+Keystone 패스워드 : gtopenstack
+외부 네트워크 이름 : extnet
+OVS 외부 네트워크 이름 : br-ex
+외부 브릿지와 연결할 인터페이스 : ens33
+터널 인터페이스 : ens34
+데모 미설치
 1) openstack 설치
 yum install -y centos-release-openstack-queens (Openstack Queens 버전 다운로드)
 yum update -y (Openstack 업데이트)
