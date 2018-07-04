@@ -12,8 +12,8 @@ OVS 외부 네트워크 이름 : br-ex
 데모 미설치
 1) openstack 설치
 "yum install -y centos-release-openstack-queens (Openstack Queens 버전 다운로드)"
-yum update -y (Openstack 업데이트)
-yum install -y openstack-packstack (Openstack-Packstack 다운로드)
+"yum update -y (Openstack 업데이트)"
+"yum install -y openstack-packstack (Openstack-Packstack 다운로드)"
 packstack --gen-answer-file /root/answers.txt
 vi /root/answers.txt (Openstack-Packstack 설치 설정값 파일 조정)
 CONFIG_DEFAULT_PASSWORD=gtopenstack
