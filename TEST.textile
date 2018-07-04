@@ -1,4 +1,4 @@
-
+http://nbigfile.mail.naver.com/bigfileupload/download?fid=pX+v+BJq1HtwHqUlb4lZHquqaAEqFwYZKAu/KAbmFAuqKqKqFCYwFxKqKqg/KqvlHqpCKqU/a6JoaACoMruZMxEmMxtmpzE9Kx2ZFrKwp6tq
 Openstack 구현 실습 과정 시나리오
 1. Openstack 설치 사항
 기본 패스워드 : gtopenstack
