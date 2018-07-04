@@ -273,3 +273,6 @@ openstack server remove volume centos_instance data-volume
 (nova volume-detach centos_server 4b0e4343-4777-4cfa-a74c-5acab0422ddb)
 
 openstack server add volume centos_instance data-volume
+
+*Openstack 서비스 재부팅
+openstack-service restart
