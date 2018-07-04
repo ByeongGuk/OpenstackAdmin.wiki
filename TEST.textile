@@ -1,5 +1,5 @@
 
-'Openstack 구현 실습 과정' 시나리오
+Openstack 구현 실습 과정 시나리오
 1.Openstack 설치 사항
 -기본 패스워드 : gtopenstack
 -NTP 서버 : kr.pool.ntp.org
@@ -127,4 +127,4 @@ openstack volume snapshot list
 swift list
 openstack container create con01
 swift upload con01 /root/answers.txt (업로드)
-swift list con1 (con1 컨테이너에 있는 리스트를 보여줌.)
+swift list con1 (con1 컨테이너에 있는 리스트를 보여줌.) 
