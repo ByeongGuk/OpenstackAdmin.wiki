@@ -32,7 +32,7 @@ openstack-service restart
 1) 프로젝트
 -프로젝트 명 : GT
 -쿼터 : Instance=5, RAM=2048M
-source keystonerc_admin
+
 1) 프로젝트 생성
 source keystonerc_admin
 openstack project create GT
