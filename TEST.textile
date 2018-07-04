@@ -1,4 +1,3 @@
-네트워크 실습 시나리오 텍스트 다운로드(링크)
-링크 1: 
-링크 2: 
-링크 3: 
+네트워크 실습 시나리오 텍스트 다운로드(링크1,2중 아무거나 다운)
+링크 1: http://mail.naver.com/read/popup/?nMailId=46296
+링크 2: http://mail.naver.com/read/popup/?nMailId=46295
