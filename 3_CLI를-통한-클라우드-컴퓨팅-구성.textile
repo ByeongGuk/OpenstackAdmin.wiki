@@ -123,8 +123,8 @@ exit (exit를 통해 cirros와의 접속 끊고, User1으로 접속 가능)
  . ./keystonerc_user1 (User1으로 전환)
 
 19)볼륨 생성(빈 볼륨 & CentOS 볼륨)
-openstack volume create --size 1 --type iscsi data-volume
-openstack volume create --size 10 --type iscsi --image centos_img root-volume2
+openstack volume create --size 1 --type iscsi data-volume (빈 볼륨)
+openstack volume create --size 10 --type iscsi --image centos_img root-volume2 (CentOS 볼륨)
 
 nova list(=openstack server list)
 openstack volume list(볼륨 리스트 확인)
